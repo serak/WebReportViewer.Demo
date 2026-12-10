@@ -20,18 +20,20 @@ What it has:
 Needs the [.NET 10 SDK](https://dotnet.microsoft.com/download).
 
 ```powershell
-dotnet run --project src/WebReportViewer.Demo --launch-profile native   # the native renderer
-dotnet run --project src/WebReportViewer.Demo                           # a fake engine, for UI work
+dotnet run --project src/WebReportViewer.Demo                        # the native renderer (default)
+dotnet run --project src/WebReportViewer.Demo --launch-profile fake  # a fake engine, for UI work
 ```
 
-Open <http://localhost:5310>.
+Open <http://localhost:5310>. In Visual Studio, open `WebReportViewer.Demo.slnx` and run: the
+**native** profile is the default. The **fake** profile never reads the report files; it makes
+a placeholder PDF that lists the request, for working on the page without a renderer.
 
 **Your reports**: set `RPT_REPORTS` to a folder, or `Demo:ReportsPath` in `appsettings.json`
 (default: the `Reports` folder of the app). Subfolders show as folders in the library.
 
 ```powershell
 $env:RPT_REPORTS = 'C:\Reports'
-dotnet run --project src/WebReportViewer.Demo --launch-profile native
+dotnet run --project src/WebReportViewer.Demo
 ```
 
 A report that was saved with its data shows that data. One that needs fresh rows runs its SQL
@@ -75,7 +77,7 @@ projects/
 To work on both at once, build the demo against the library's source instead:
 
 ```powershell
-dotnet run --project src/WebReportViewer.Demo --launch-profile native -p:UseLibrarySource=true
+dotnet run --project src/WebReportViewer.Demo -p:UseLibrarySource=true
 ```
 
 Set `WebReportViewerRoot` (`-p:WebReportViewerRoot=D:\src\WebReportViewer\`) when the library

@@ -5,8 +5,9 @@ using WebReportViewer.Testing;
 var builder = WebApplication.CreateBuilder(args);
 
 // The WebReportViewer demo: a workbench for the <rpt-viewer> component and the native renderer.
-//   dotnet run                            fake engine and three demo reports (one fails on purpose)
-//   dotnet run --launch-profile native    the native renderer (RPT_NATIVE=1)
+//   dotnet run                            the native renderer (RPT_NATIVE=1)
+//   dotnet run --launch-profile fake      a fake engine and three made-up reports (one fails on
+//                                         purpose), for working on the page
 // RPT_REPORTS (or "Demo:ReportsPath") points at a folder of reports; RPT_DATA optionally names a
 // tab-separated file of rows (first line = field names) that feeds every report instead of its
 // saved data. RPT_DB_SERVER, RPT_DB_USER and RPT_DB_PASSWORD set the logon reports use to run
@@ -17,7 +18,7 @@ var builder = WebApplication.CreateBuilder(args);
 // ("Demo:AllowUploads", "Demo:MaxUploadMegabytes").
 bool native = Environment.GetEnvironmentVariable("RPT_NATIVE") == "1";
 string reports = Path.GetFullPath(
-    Environment.GetEnvironmentVariable("RPT_REPORTS") ?? builder.Configuration["Demo:ReportsPath"] ?? "Reports",
+    Environment.GetEnvironmentVariable("RPT_REPORTS") ?? builder.Configuration[native ? "Demo:ReportsPath" : "Demo:FakeReportsPath"] ?? (native ? "Reports" : "FakeReports"),
     builder.Environment.ContentRootPath);
 bool uploadsAllowed = builder.Configuration.GetValue("Demo:AllowUploads", true);
 long uploadLimit = Math.Max(1, builder.Configuration.GetValue("Demo:MaxUploadMegabytes", 200)) * 1024L * 1024;
@@ -240,7 +241,8 @@ app.MapPost("/demo/reports/upload", async (HttpContext http, CancellationToken c
 
 if (!native)
 {
-    // The demo reports are empty placeholders; the fake engine only needs the files to exist.
+    // The fake engine's reports are placeholders in a folder of their own (never committed): the
+    // engine only needs the files to exist, and real reports never see them.
     Directory.CreateDirectory(reports);
     foreach (string name in new[] { "Sales by Region", "Inventory", "Broken" })
     {

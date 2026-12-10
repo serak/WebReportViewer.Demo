@@ -493,3 +493,4 @@ $RECYCLE.BIN/
 
 # Reports uploaded through the demo page
 src/WebReportViewer.Demo/Reports/Uploads/
+src/WebReportViewer.Demo/FakeReports/

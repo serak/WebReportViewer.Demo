@@ -2,8 +2,9 @@
 
   <!--
     The WebReportViewer demo: a workbench for the <rpt-viewer> browser component and the native
-    renderer. By default reports are "rendered" by FakeRptEngine; the "native" launch profile
-    renders real reports from RPT_REPORTS. Runs on any platform, without the Crystal runtime.
+    renderer. By default (the "native" launch profile) it renders the reports of RPT_REPORTS or
+    the Reports folder; the "fake" profile "renders" made-up reports with FakeRptEngine, for
+    working on the page. Runs on any platform, without the Crystal runtime.
   -->
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
