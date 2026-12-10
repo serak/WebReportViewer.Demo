@@ -1,0 +1,42 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <!--
+    The WebReportViewer demo: a workbench for the <rpt-viewer> browser component and the native
+    renderer. By default reports are "rendered" by FakeRptEngine; the "native" launch profile
+    renders real reports from RPT_REPORTS. Runs on any platform, without the Crystal runtime.
+  -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+
+  <!-- The library: its package, or its source next to this repository (see Directory.Build.props). -->
+  <ItemGroup Condition="'$(UseLibrarySource)' != 'true'">
+    <PackageReference Include="WebReportViewer.AspNetCore" Version="$(WebReportViewerVersion)" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(UseLibrarySource)' == 'true'">
+    <ProjectReference Include="$(WebReportViewerRoot)src\WebReportViewer.AspNetCore\WebReportViewer.AspNetCore.csproj" />
+  </ItemGroup>
+
+  <!--
+    Database providers for the demo's Database panel: the native renderer can run a report's
+    SQL commands through any of them. ODBC comes with the library. IBM ships a Db2 package per OS,
+    each with its own client driver.
+  -->
+  <ItemGroup>
+    <PackageReference Include="Npgsql" Version="10.0.4" />
+    <PackageReference Include="Microsoft.Data.SqlClient" Version="7.1.2" />
+    <PackageReference Include="MySqlConnector" Version="2.6.2" />
+    <PackageReference Include="Oracle.ManagedDataAccess.Core" Version="23.26.401" />
+    <PackageReference Include="Microsoft.Data.Sqlite" Version="11.0.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Net.IBM.Data.Db2" Version="10.0.0.400" Condition="$([MSBuild]::IsOSPlatform('Windows'))" />
+    <PackageReference Include="Net.IBM.Data.Db2-lnx" Version="10.0.0.400" Condition="$([MSBuild]::IsOSPlatform('Linux'))" />
+    <PackageReference Include="Net.IBM.Data.Db2-osx" Version="10.0.0.400" Condition="$([MSBuild]::IsOSPlatform('OSX'))" />
+  </ItemGroup>
+
+</Project>

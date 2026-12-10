@@ -1,0 +1,5 @@
+# Shell scripts run under bash (Windows via WSL, or Linux): they must keep LF line endings.
+*.sh text eol=lf
+
+# Crystal Reports files are binary.
+*.rpt binary

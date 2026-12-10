@@ -1,0 +1,26 @@
+<Project>
+  <PropertyGroup>
+    <Version>0.1.0</Version>
+    <LangVersion>latest</LangVersion>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+
+    <!-- The WebReportViewer packages the demo uses. -->
+    <WebReportViewerVersion>0.1.0</WebReportViewerVersion>
+
+    <!--
+      Where a clone of the library repository sits, by default next to this one:
+        projects/WebReportViewer        the library
+        projects/WebReportViewer.Demo   this demo
+    -->
+    <WebReportViewerRoot Condition="'$(WebReportViewerRoot)' == ''">$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\WebReportViewer'))\</WebReportViewerRoot>
+
+    <!--
+      UseLibrarySource=true builds against the library's source instead of its packages, to work
+      on both at once:  dotnet run -p:UseLibrarySource=true
+    -->
+    <UseLibrarySource Condition="'$(UseLibrarySource)' == ''">false</UseLibrarySource>
+
+    <!-- Packages the library clone has packed (dotnet pack -o artifacts/packages) come first. -->
+    <RestoreAdditionalProjectSources Condition="Exists('$(WebReportViewerRoot)artifacts\packages')">$(WebReportViewerRoot)artifacts\packages</RestoreAdditionalProjectSources>
+  </PropertyGroup>
+</Project>
