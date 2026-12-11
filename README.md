@@ -1,6 +1,6 @@
 # WebReportViewer demo
 
-A demo and workbench for [WebReportViewer](https://github.com/OWNER/WebReportViewer), the
+A demo and workbench for [WebReportViewer](https://github.com/serak/WebReportViewer), the
 library that shows Crystal Reports (`.rpt`) in ASP.NET Core sites. Browse a folder of reports,
 upload your own, and view them in the `<rpt-viewer>` component, rendered by the library's native
 renderer (PDF, any OS, no Crystal runtime).
