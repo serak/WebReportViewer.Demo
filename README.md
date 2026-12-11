@@ -64,9 +64,9 @@ not authenticated, and the panel opens connections to whatever it is given. It l
 
 ## Building against the library
 
-By default the demo uses the `WebReportViewer.AspNetCore` package (`WebReportViewerVersion` in
-`Directory.Build.props`). With a clone of the library next to this repository, its packed
-packages are used first:
+By default the demo uses the `WebReportViewer.AspNetCore` package from nuget.org
+(`WebReportViewerVersion` in `Directory.Build.props`). With a clone of the library next to this
+repository, its packed packages are used first:
 
 ```
 projects/
@@ -83,3 +83,8 @@ dotnet run --project src/WebReportViewer.Demo -p:UseLibrarySource=true
 Set `WebReportViewerRoot` (`-p:WebReportViewerRoot=D:\src\WebReportViewer\`) when the library
 is somewhere else. NuGet caches a package by version: after packing the library again with the
 same version, clear `webreportviewer.*` from the NuGet cache or use `UseLibrarySource`.
+
+## Licence
+
+[Mozilla Public License 2.0](LICENSE). Not affiliated with or endorsed by SAP; Crystal Reports
+is a trademark of SAP SE.
